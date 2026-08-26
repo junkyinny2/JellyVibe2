@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="Home" extends="JFScreen">
+  <children>
+    <Poster id="backdrop" loadDisplayMode="scaleToZoom" width="1920" height="1200" opacity="0" />
+    <Poster id="backdropTransition" loadDisplayMode="scaleToZoom" width="1920" height="1200" opacity="0" />
+    <Animation id="homeBackdropSwapAnimation" duration="0.5" repeat="false" easeFunction="linear">
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[ 0.00, 0.35 ]" fieldToInterp="backdropTransition.opacity" />
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[ 0.35, 0.00 ]" fieldToInterp="backdrop.opacity" />
+    </Animation>
+
+    <!-- JellyVibe custom combined logo, always visible in top-left -->
+    <Poster id="jellyfinLogo" uri="pkg:/images/logo_custom.png" loadDisplayMode="scaleToFit"
+      translation="[30, 25]" width="220" height="108" />
+
+    <!-- Top Bar Container -->
+    <Group id="topBar" translation="[0, 28]">
+      <!-- Tabs: y=0 so they sit on the same baseline as everything else -->
+      <TextButton
+        id="homeTab"
+        text="Home"
+        fontSize="30"
+        translation="[320, 0]"
+        height="60"
+        width="160"
+        bold="true"
+        background="#00000000"
+        enableBorder="true" />
+      <TextButton
+        id="favoritesTab"
+        text="Favorites"
+        fontSize="30"
+        translation="[490, 0]"
+        height="60"
+        width="200"
+        bold="true"
+        background="#00000000"
+        enableBorder="true" />
+
+
+
+      <!-- Right-side controls: search, settings, profile, clock -->
+      <LayoutGroup id="rightControls" layoutDirection="horiz" horizAlignment="left" itemSpacings="[6]" translation="[1500, 6]">
+        <TextButton id="searchButton" iconSide="left" icon="pkg:/images/icons/search-light.png" focusIcon="pkg:/images/icons/search-light.png" text="" height="48" width="48" padding="8" background="#00000000" enableBorder="false" />
+        <TextButton id="settingsButton" iconSide="left" icon="pkg:/images/icons/settings.png" focusIcon="pkg:/images/icons/settings.png" text="" height="48" width="48" padding="8" background="#00000000" enableBorder="false" />
+        <Group id="profileGroup" focusable="true">
+          <Poster id="profileHighlight" uri="pkg:/images/9patch/filled-rounded.9.png" width="150" height="60" blendColor="#00000000" translation="[-8, -6]" />
+          <Poster id="userIcon" uri="pkg:/images/baseline_person_white_48dp.png" width="48" height="48" loadDisplayMode="scaleToFit" translation="[0, 0]" />
+          <MaskGroup id="profileMask" maskUri="pkg:/images/icons/circle64.png" maskSize="[48,48]" translation="[0, 0]">
+            <Poster id="profileIcon" width="48" height="48" loadDisplayMode="scaleToZoom" />
+          </MaskGroup>
+          <Text id="userName" font="font:SmallBoldSystemFont" color="#FFFFFF" vertAlign="center" translation="[56, -6]" width="86" height="60" />
+        </Group>
+        <Clock id="homeClock" translation="[0, -8]" />
+      </LayoutGroup>
+    </Group>
+
+
+    <HomeRows
+      id="homeRows"
+      showRowLabel="true"
+      drawFocusFeedback="false"
+      vertFocusAnimationStyle="fixedFocus"
+      rowFocusAnimationStyle="fixedFocusWrap"
+      itemComponentName="HomeItem"
+      numRows="2"
+      rowLabelOffset="[[0,20]]"
+      itemSpacing="[20, 120]"
+      translation="[111, 160]" />
+    <OptionsSlider id="options" />
+
+    <Animation id="toggleButtonsAnimation" duration=".7" repeat="false" easeFunction="linear">
+      <FloatFieldInterpolator id="topBarFade" key="[0.0, .6]" keyValue="[1.00, 1.00]" fieldToInterp="topBar.opacity" />
+      <Vector2DFieldInterpolator id="topBarMove" key="[0.1, .9]" keyValue="[[0, 28], [0, 28]]" fieldToInterp="topBar.translation" />
+    </Animation>
+
+    <!-- Top Bar Separator Line (Rendered on top of rows) -->
+    <Rectangle id="topBarSeparator" translation="[0, 115]" width="1920" height="1" color="#FFFFFF" opacity="0.35" />
+  </children>
+  <interface>
+    <field id="playlistData" type="array" />
+    <field id="selectedItem" alias="homeRows.selectedItem" />
+    <field id="rowFocused" alias="homeRows.itemFocused" onchange="onRowFocusedChange" />
+    <field id="quickPlayNode" alias="homeRows.quickPlayNode" />
+    <function name="refresh" />
+    <function name="loadLibraries" />
+  </interface>
+
+</component>
